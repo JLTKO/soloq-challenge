@@ -465,3 +465,16 @@ main.shell { padding-block: 8px 48px; display: grid; gap: 18px; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: var(--glass-opaque); }
 }
+
+.chart-tip {
+  position: absolute; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none;
+  display: grid; gap: 1px; padding: 8px 10px; border-radius: 10px; font-size: 12px; white-space: nowrap;
+  background: var(--glass-opaque); border: 1px solid var(--line); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* En-tête compact sur téléphone */
+.brand { min-width: 0; }
+.brand > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.site-header .bar { min-width: 0; }
+.header-actions { flex: none; }
+@media (max-width: 599px) { .kbd { display: none; } }

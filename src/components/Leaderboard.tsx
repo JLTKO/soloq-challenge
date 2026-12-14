@@ -7,11 +7,11 @@ import { streakLabel } from "@/lib/domain/standings";
 import type { LeaderboardPayload } from "@/lib/views";
 import { formatDuration } from "@/lib/domain/time";
 import { ROLES } from "@/lib/domain/types";
+import { ROLE_FR } from "@/lib/labels";
 import { ChampIcon, Delta, PlayerAvatar, RankEmblem, WinrateMeter } from "./visuals";
 import { IconSearch } from "./icons";
 import { useUiEvent } from "./useUiEvent";
 
-export const ROLE_FR: Record<string, string> = { TOP: "Top", JUNGLE: "Jungle", MID: "Mid", ADC: "ADC", SUPPORT: "Support" };
 const REFRESH_MS = 60_000;
 
 function Movement({ s }: { s: Standing }) {
