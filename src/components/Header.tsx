@@ -36,7 +36,7 @@ export function Header({ title, players }: { title: string; players: { slug: str
     <header className="site-header">
       <div className="shell">
         <div className="bar glass">
-          <Link href="/" className="brand" aria-label={`${title} — accueil`}>
+          <Link href="/" className="brand">
             <span className="brand-mark" aria-hidden="true">SQ</span>
             <span>{title}</span>
           </Link>

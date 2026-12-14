@@ -123,13 +123,13 @@ export default async function PlayerPage({ params }: Props) {
           </div>
         </ui-tabs-panel>
 
-        <ui-tabs-panel value="historique">
+        <ui-tabs-panel value="historique" hidden>
           <section className="glass card-pad">
             <GameList games={games} version={version} puuids={p.puuid ? [p.puuid] : []} />
           </section>
         </ui-tabs-panel>
 
-        <ui-tabs-panel value="champions">
+        <ui-tabs-panel value="champions" hidden>
           <section className="glass card-pad">
             {champs.length === 0 ? (
               <p className="muted">Aucune game encore.</p>

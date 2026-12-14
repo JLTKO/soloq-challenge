@@ -11,7 +11,7 @@ import { DEFAULT_CHALLENGE } from "@/lib/data/repo";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-text", display: "swap" });
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", weight: ["500", "700"], display: "swap" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", weight: ["500", "700"], display: "optional" });
 
 export const dynamic = "force-dynamic";
 

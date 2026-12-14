@@ -198,7 +198,7 @@ export function Leaderboard({ initial, version }: { initial: LeaderboardPayload;
                         <Adjusted s={s} />
                       </div>
                       <div className="mobile-meta" data-tier={s.tier ?? "NONE"}>
-                        <span style={{ color: "var(--tier)", fontWeight: 600 }}>{s.rankText}</span>
+                        <span style={{ color: "var(--tier-text)", fontWeight: 600 }}>{s.rankText}</span>
                         <span className="num">{s.wins}V {s.losses}D</span>
                         {s.streak && s.streak.count >= 2 && <span className={`streak ${s.streak.kind}`}>{streakLabel(s.streak)}</span>}
                       </div>

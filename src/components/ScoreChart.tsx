@@ -65,6 +65,8 @@ export function ScoreChart({ points, color, startMs, endMs, nowMs }: { points: {
         ref={svg}
         className="chart"
         viewBox={`0 0 ${W} ${H}`}
+        style={{ height: H }}
+        preserveAspectRatio="none"
         role="img"
         tabIndex={0}
         aria-label={`Courbe du score : de ${points[0].score} à ${points.at(-1)!.score} points. Flèches gauche/droite pour parcourir.`}
