@@ -253,7 +253,7 @@ main.shell { padding-block: 8px 48px; display: grid; gap: 18px; }
 .tl [data-kind="gold"] [data-slot="timeline-marker"] { background: var(--gold); }
 
 /* Select */
-[data-slot="select-trigger"] button, .field input, .field textarea {
+[data-slot="select-trigger"] button, .field input:not([type="checkbox"]), .field textarea {
   width: 100%; min-height: 42px; font: inherit; color: var(--fg); background: var(--chip); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; text-align: left;
 }
 .field { display: grid; gap: 6px; }
@@ -478,3 +478,7 @@ main.shell { padding-block: 8px 48px; display: grid; gap: 18px; }
 .site-header .bar { min-width: 0; }
 .header-actions { flex: none; }
 @media (max-width: 599px) { .kbd { display: none; } }
+.field input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ui-primary); }
+[data-slot="select-content"] { border-radius: 14px; padding: 4px; }
+[data-slot="select-item"] { padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+[data-slot="select-item"][data-highlighted] { background: var(--chip); }
