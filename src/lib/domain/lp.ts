@@ -3,6 +3,8 @@ import type { Snapshot } from "./types";
 export interface PendingGame {
   matchId: string;
   startedAt: string;
+  /** durée en secondes (le délai d'attente part de la fin de la game) */
+  durationS?: number;
   win: boolean;
 }
 
@@ -15,7 +17,7 @@ export interface LpAssignment {
 
 /** Gain/perte « typique » utilisé pour répartir un écart sur plusieurs games. */
 export const TYPICAL_LP = 20;
-/** Si la ligue Riot n'a pas rattrapé les games après ce délai, on attribue quand même. */
+/** Si la ligue Riot n'a pas rattrapé les games ce délai après la fin de la dernière, on attribue quand même. */
 export const PENDING_TIMEOUT_MS = 30 * 60 * 1000;
 
 /**
@@ -40,8 +42,8 @@ export function attributeLp(
   }
 
   const counted = current.wins + current.losses - (ref.wins + ref.losses);
-  const oldest = Date.parse(sorted[0].startedAt);
-  const timedOut = nowMs - oldest > PENDING_TIMEOUT_MS;
+  const lastEnd = Math.max(...sorted.map((g) => Date.parse(g.startedAt) + (g.durationS ?? 0) * 1000));
+  const timedOut = nowMs - lastEnd > PENDING_TIMEOUT_MS;
   if (counted < sorted.length && !timedOut) return null; // la ligue est en retard
 
   const delta = current.score - ref.score;

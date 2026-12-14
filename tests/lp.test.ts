@@ -37,6 +37,11 @@ describe("attribution des LP aux games", () => {
   it("attend si la ligue n'a pas encore compté la game", () => {
     expect(attributeLp(snap(1200, 10, 10), snap(1200, 10, 10), [game("a", true)], now)).toBeNull();
   });
+  it("le délai d'attente part de la fin de la game, pas de son début", () => {
+    const longGame = { ...game("a", true), durationS: 40 * 60 };
+    const justAfterEnd = Date.parse("2026-12-20T10:05:00Z") + 41 * 60_000;
+    expect(attributeLp(snap(1200, 10, 10), snap(1200, 10, 10), [longGame], justAfterEnd)).toBeNull();
+  });
   it("attribue quand même après le délai d'attente", () => {
     const late = Date.parse("2026-12-20T10:05:00Z") + PENDING_TIMEOUT_MS + 1;
     const r = attributeLp(snap(1200, 10, 10), snap(1200, 10, 10), [game("a", true)], late)!;

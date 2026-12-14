@@ -11,7 +11,7 @@ interface FileShape extends Db {
   syncLog: SyncLogEntry[];
 }
 
-export const LOCAL_DB_PATH = path.join(process.cwd(), ".data", "db.json");
+export const LOCAL_DB_PATH = process.env.LOCAL_DB_PATH || path.join(process.cwd(), ".data", "db.json");
 
 function empty(): FileShape {
   return { challenge: DEFAULT_CHALLENGE, players: [], snapshots: [], games: [], adjustments: [], live: [], matches: [], syncLog: [] };
